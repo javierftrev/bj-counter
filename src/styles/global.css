@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: oklch(98% 0 0);
+    --surface: oklch(95% 0 0);
+    --border: oklch(90% 0 0);
+    --text-primary: oklch(15% 0 0);
+    --text-muted: oklch(45% 0 0);
+    --accent: oklch(55% 0.2 250);
+    --tap-feedback: oklch(50% 0.15 250);
+    --positive: oklch(60% 0.18 145);
+    --negative: oklch(60% 0.22 25);
+    --action-hit: oklch(58% 0.22 25);
+    --action-stand: oklch(85% 0.18 95);
+    --action-split: oklch(70% 0.2 140);
+    --action-double: oklch(60% 0.18 250);
+    --action-surrender: oklch(55% 0.12 280);
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    --bg-primary: oklch(15% 0 0);
+    --surface: oklch(20% 0 0);
+    --border: oklch(25% 0 0);
+    --text-primary: oklch(95% 0 0);
+    --text-muted: oklch(65% 0 0);
+    --accent: oklch(70% 0.2 250);
+    --tap-feedback: oklch(60% 0.15 250);
+    --positive: oklch(70% 0.18 145);
+    --negative: oklch(70% 0.22 25);
+    --action-hit: oklch(55% 0.22 25);
+    --action-stand: oklch(78% 0.18 95);
+    --action-split: oklch(62% 0.2 140);
+    --action-double: oklch(55% 0.2 250);
+    --action-surrender: oklch(50% 0.14 280);
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: theme('fontFamily.sans');
+    background-color: var(--bg-primary);
+    /* Atmósfera: halo del accent arriba-izquierda + calor tenue abajo-derecha,
+       fijos para que no bailen con el scroll. */
+    background-image:
+      radial-gradient(60rem 40rem at 12% -8%, oklch(from var(--accent) l c h / 0.07), transparent 60%),
+      radial-gradient(50rem 36rem at 110% 110%, oklch(from var(--accent) l c h / 0.045), transparent 55%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    transition:
+      transform 120ms ease,
+      opacity 120ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  input[type='number'],
+  input[type='text'] {
+    font: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .tap-target {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
